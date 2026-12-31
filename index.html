@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200..700&display=swap" rel="stylesheet">
+
+<meta name="description" content="Ebrahim Alesayi, software engineer. Storefronts, mobile apps, custom Salla themes, and the role-based admin systems behind them.">
+<meta name="author" content="Ebrahim Alesayi">
+<meta name="theme-color" content="#0B0A09">
+<link rel="canonical" href="https://ealesayi.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ealesayi.netlify.app/">
+<meta property="og:title" content="Ebrahim Alesayi, Software Engineer">
+<meta property="og:description" content="I build the storefront, and the panel that runs it.">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://ealesayi.netlify.app/assets/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ealesayi.netlify.app/assets/img/og-card.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232E9FE0'/%3E%3Cg fill='%23fff'%3E%3Crect x='16.5' y='30' width='6' height='15' rx='3'/%3E%3Crect x='41.5' y='30' width='6' height='15' rx='3'/%3E%3Crect x='24.5' y='45' width='6' height='17' rx='3'/%3E%3Crect x='33.5' y='45' width='6' height='17' rx='3'/%3E%3Crect x='21.5' y='27.5' width='21' height='20' rx='7'/%3E%3Cpath fill-rule='evenodd' d='M32 4a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM23.5 12.6h17v3.4a5 5 0 0 1-5 5h-7a5 5 0 0 1-5-5z'/%3E%3C/g%3E%3C/svg%3E">
+
+<title>إبراهيم العيسائي، مهندس برمجيات</title>
+<style>
+:root{
+  /* a warm black, not a blue one: warmth is what separates rich from clinical */
+  --ink:#0B0A09; --ink-2:#121110; --paper:#F2EEE8;
+  --line:rgba(242,238,232,.09); --line-2:rgba(242,238,232,.055);
+  --text:#F2EEE8; --muted:#8C847A; --dim:#5E584F; --shade:#070605;
+  /* one family for Arabic and Latin, drawn as a matched pair. Three typefaces
+     meant the same project name rendered differently per language. */
+  --display:'Readex Pro',system-ui,sans-serif;
+  --body:'Readex Pro',system-ui,sans-serif;
+  --maxw:1060px;
+  /* one spacing scale and one type scale; nothing is set by eye */
+  --s0:.125rem; --s1:.25rem; --s2:.5rem;  --s3:.75rem; --s4:1rem;
+  --s5:1.5rem;  --s6:2.25rem; --s7:3.5rem; --s8:5rem;
+  --t1:.8125rem; --t2:.875rem; --t3:1.0625rem; --t4:1.25rem;
+  --t5:1.5rem;   --t6:1.75rem; --t7:2.75rem;   --t8:3.25rem;
+
+  --e:cubic-bezier(.19,1,.22,1);      /* a long tail: arrives and settles, never snaps */
+  --slow:720ms; --mid:420ms; --quick:200ms;
+}
+html[data-theme="light"]{
+  --ink:#F4F1EB; --ink-2:#FBF9F5; --paper:#14120F;
+  --line:rgba(20,18,15,.11); --line-2:rgba(20,18,15,.065);
+  --text:#14120F; --muted:#6B6358; --dim:#9A9287; --shade:#0E0C0A;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);
+  font-size:var(--t3);line-height:1.65;-webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums lining-nums}
+/* the faintest grain: a flat fill is what makes a screen look like a screen */
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.04;
+  mix-blend-mode:overlay;background-size:200px 200px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{width:min(100% - 2.5rem,var(--maxw));margin-inline:auto}
+a{color:inherit}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ink) 86%,transparent);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line-2)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding-block:var(--s4)}
+.who{font-weight:600;letter-spacing:.01em;font-size:var(--t2)}
+.switches{display:flex;gap:var(--s2)}
+.sw{background:none;border:0;color:var(--dim);font:inherit;font-size:var(--t1);padding:var(--s1) var(--s1);
+  cursor:pointer;transition:color var(--quick) var(--e)}
+.sw[aria-pressed="true"]{color:var(--text)}
+.sw:hover{color:var(--text)}
+
+/* ---- the claim, with room around it. Luxury is mostly the space you refuse to fill. ---- */
+.open{padding-block:clamp(var(--s6),6.5vw,var(--s8)) clamp(var(--s5),3.5vw,var(--s7))}
+.claim{font-family:var(--display);font-weight:500;line-height:1.18;letter-spacing:-.02em;
+  font-size:clamp(var(--t6),var(--t3) + 3.1vw,var(--t8));margin:0;max-width:30ch;text-wrap:balance}
+[dir="rtl"] .claim{line-height:1.55;letter-spacing:0;max-width:34ch;font-weight:500;padding-block:.08em}
+.sub{color:var(--muted);margin:clamp(var(--s5),3vw,var(--s6)) 0 0;max-width:42ch;font-size:var(--t3)}
+
+/* three numbers, set large and far apart; no boxes, no rules between them */
+.facts{display:flex;flex-wrap:wrap;gap:clamp(var(--s6),5vw,var(--s7));margin-top:clamp(var(--s5),3.5vw,var(--s7));
+  border:0;padding:0}
+.fact{padding:0;border:0;flex:0 0 auto}
+.fact b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(var(--t6),var(--t4) + 1.5vw,var(--t7));
+  line-height:1;letter-spacing:-.03em}
+.fact span{display:block;color:var(--dim);font-size:var(--t2);margin-top:var(--s3);line-height:1.45;
+  white-space:nowrap}   /* three labels on one line each, or they read as a mistake */
+
+/* ---- the record ---- */
+.sheet{padding-bottom:0;display:grid;
+  grid-template-columns:2.6rem auto auto auto minmax(1.5rem,1fr) auto;
+  column-gap:clamp(var(--s4),1.7vw,var(--s5))}   /* one definition, shared by all 13 rows */
+.sheet-hint{grid-column:1/-1;color:var(--dim);font-size:var(--t1);margin:0 0 var(--s4)}
+.cols{grid-column:1/-1;display:grid;grid-template-columns:subgrid;
+  padding-bottom:var(--s4);color:var(--dim);font-size:var(--t1);letter-spacing:.04em}
+.cols span:first-child{visibility:hidden}      /* the number column needs no name */
+.cols span:last-child{grid-column:6;text-align:end}
+.row{grid-column:1/-1;display:grid;grid-template-columns:subgrid;
+  border-top:1px solid var(--line-2)}
+.row:last-of-type{border-bottom:1px solid var(--line-2)}
+.row-head{all:unset;box-sizing:border-box;display:grid;width:100%;cursor:pointer;
+  grid-column:1/-1;grid-template-columns:subgrid;
+  align-items:baseline;padding:clamp(var(--s5),2.3vw,var(--s6)) 0;
+  transition:opacity var(--mid) var(--e)}
+.row:hover .row-head{opacity:1}
+.sheet:hover .row:not(:hover) .row-head{opacity:.45}   /* the one you point at steps forward */
+.row-head:focus-visible{outline:1px solid var(--text);outline-offset:6px}
+.row-n{color:var(--dim);font-size:var(--t1);letter-spacing:.06em;
+  font-variant-numeric:tabular-nums lining-nums}
+.row-name{font-family:var(--display);font-weight:500;letter-spacing:-.01em;
+  font-size:clamp(var(--t5),var(--t3) + 2vw,var(--t7));line-height:1.12}
+[dir="rtl"] .row-name{letter-spacing:0;line-height:1.5}
+.row-kind{color:var(--muted);font-size:var(--t3);line-height:1.5;white-space:nowrap}
+.row-stack{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);color:var(--dim);font-size:var(--t2);
+  line-height:1.4;align-items:baseline}
+.row-state{grid-column:6;font-size:var(--t1);color:var(--dim);text-align:end;
+  letter-spacing:.06em;white-space:nowrap}
+.row-state.is-live{color:var(--text)}
+.row-state.is-live::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:currentColor;margin-inline-end:var(--s2);vertical-align:.12em}
+
+/* the one motion on the page, and it answers your click */
+.row-detail{grid-column:2/-1;display:grid;grid-template-rows:0fr;opacity:0;
+  transition:grid-template-rows var(--slow) var(--e),opacity var(--mid) var(--e)}
+.row.is-open .row-detail{grid-template-rows:1fr;opacity:1}
+.row-detail > .fold{overflow:hidden;min-height:0}
+.fold-in{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1fr) minmax(0,17rem);
+  align-items:start;padding:0 0 clamp(var(--s6),4vw,var(--s7))}   /* the grid indents it now */
+
+/* the screenshot stays out of the list and appears only when a row is opened */
+.row-shot{grid-column:1;margin:0 0 var(--s2);max-width:30rem}
+.row-shot img{display:block;width:100%;height:auto;border-radius:2px;
+  border:1px solid var(--line);opacity:.9;
+  transition:opacity var(--mid) var(--e)}
+.row-shot img:hover{opacity:1}
+@media (max-width:860px){.row-shot{max-width:100%}}
+.row-desc{margin:0;grid-column:1;max-width:58ch;color:var(--muted);font-size:var(--t3);line-height:1.75}
+.row-meta{grid-column:1;display:flex;gap:var(--s5);flex-wrap:wrap;color:var(--dim);font-size:var(--t1);
+  letter-spacing:.04em}
+.row-go{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;
+  transition:border-color var(--quick) var(--e)}
+.row-go:hover{border-color:var(--text)}
+.row-panel{grid-column:2;grid-row:1 / -1;border:0;border-inline-start:1px solid var(--line);
+  padding:var(--s0) 0 var(--s0) 0;padding-inline-start:var(--s5);background:none}
+.row-panel-h{margin:0 0 var(--s4);font-size:var(--t1);color:var(--dim);letter-spacing:.06em}
+.row-panel ul{margin:0;padding:0;list-style:none;display:grid;gap:var(--s3)}
+.row-panel li{font-size:var(--t2);color:var(--muted);padding:0}
+.row-panel li::before{display:none}
+
+.tail{border-top:1px solid var(--line-2);padding-block:clamp(var(--s6),4.5vw,var(--s7))}
+.tail h2{font-family:var(--display);font-weight:600;font-size:var(--t1);letter-spacing:.1em;
+  color:var(--dim);margin:0 0 var(--s4);text-transform:none}
+.tail-grid{display:grid;gap:clamp(var(--s7),6vw,var(--s8));grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.jobs{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.jobs li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:var(--s5);
+  padding:var(--s5) 0;border-bottom:1px solid var(--line-2)}
+.jobs li:first-child{border-top:1px solid var(--line-2)}
+.jobs i{color:var(--dim);font-style:normal;font-size:var(--t1);letter-spacing:.04em;padding-top:.3em}
+.jobs b{font-family:var(--display);font-weight:600;font-size:var(--t3);letter-spacing:-.01em}
+.jobs em{display:block;color:var(--muted);font-style:normal;font-size:var(--t2);margin-top:var(--s1)}
+.reach{margin:0;padding:0;list-style:none;display:grid;gap:var(--s4);font-size:var(--t3)}
+.reach a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;
+  transition:border-color var(--quick) var(--e)}
+.reach a:hover{border-color:var(--text)}
+.reach a[href^="tel"]{direction:ltr;unicode-bidi:embed;display:inline-block}
+
+@media (max-width:860px){
+  .sheet{display:block}
+  .row{display:block}
+  .cols{display:none}
+  /* A three-column table is the wrong shape for a phone. Here the name takes
+     the full measure, the number shrinks to its digits, and the stack and the
+     status share one closing line instead of facing each other across a void. */
+  .row-head{grid-template-columns:auto minmax(0,1fr) auto;
+    column-gap:var(--s3);row-gap:var(--s1);align-items:baseline;
+    padding:var(--s4) 0}
+  .row-n{grid-column:1;grid-row:1}
+  .row-name{grid-column:2 / -1;grid-row:1;
+    font-size:clamp(var(--t6),1rem + 2.6vw,var(--t7))}
+  .row-kind{grid-column:2 / -1;white-space:normal}
+  .row-stack{grid-column:2}
+  .row-state{grid-column:3;grid-row:3;text-align:end;align-self:baseline}
+  .fold-in{grid-template-columns:minmax(0,1fr);padding-inline-start:0}
+  .row-panel{grid-column:1;grid-row:auto;border-inline-start:0;border-top:1px solid var(--line);
+    padding-inline-start:0;padding-top:var(--s5)}
+  .tail-grid{grid-template-columns:minmax(0,1fr)}
+  .jobs li{grid-template-columns:minmax(0,1fr);gap:var(--s1)}
+  .sheet:hover .row:not(:hover) .row-head{opacity:1}   /* no hover on touch; do not dim */
+}
+
+/* ---- about: the portrait earns its place here, at this size, after the work ---- */
+.me{padding-block:clamp(var(--s6),4.5vw,var(--s7));border-top:1px solid var(--line-2)}
+.me-h{font-family:var(--display);font-weight:600;font-size:var(--t1);letter-spacing:.1em;
+  color:var(--dim);margin:0 0 var(--s4)}
+.me-grid{display:grid;gap:clamp(var(--s6),5vw,var(--s8));
+  grid-template-columns:minmax(0,15rem) minmax(0,1fr);align-items:start}
+.me-shot{margin:0}
+.me-shot img{display:block;width:100%;height:auto;border-radius:2px;
+  filter:grayscale(1) contrast(1.04);opacity:.86;
+  transition:filter var(--slow) var(--e),opacity var(--slow) var(--e)}
+.me-shot img:hover{filter:grayscale(0) contrast(1);opacity:1}
+.me-text{max-width:60ch}
+.me-text p{margin:0 0 var(--s5);color:var(--muted);font-size:var(--t3);line-height:1.8}
+.me-text p:first-child{color:var(--text);font-size:var(--t4);line-height:1.7}
+.me-text p:last-child{margin-bottom:0}
+.me-text b{color:var(--text);font-weight:600}
+.reach-where{margin:var(--s5) 0 0;color:var(--dim);font-size:var(--t1);letter-spacing:.04em;
+  display:flex;flex-direction:column;gap:var(--s1)}
+/* parts of a joined string, separated by space rather than a character */
+.split{display:inline-flex;flex-wrap:wrap;gap:var(--s0) var(--s4);vertical-align:baseline}
+@media (max-width:860px){
+  .me-grid{grid-template-columns:minmax(0,1fr)}
+  .me-shot{max-width:11rem}
+}
+
+
+/* The fifth column is deliberately empty so the status can pin to the far edge.
+   That emptiness becomes the preview surface: point at a row and its screenshot
+   settles into the gap beside it, and glides as you move down the list. No cursor
+   tracking, no tilt. Rows without a screenshot simply show nothing. */
+.sheet{position:relative}
+.peek{position:absolute;pointer-events:none;z-index:2;opacity:0;
+  transform:translateY(var(--s0));
+  transition:opacity 260ms var(--e),transform 420ms var(--e),top 540ms var(--e)}
+.peek.is-on{opacity:1;transform:none}
+.peek img{display:block;width:100%;height:auto;border-radius:2px;
+  filter:grayscale(.3) contrast(1.03);
+  box-shadow:0 14px 44px rgba(0,0,0,.5)}
+html[data-theme="light"] .peek img{box-shadow:0 14px 44px rgba(20,18,15,.16)}
+@media (max-width:860px){ .peek{display:none} }
+@media (hover:none){ .peek{display:none} }
+@media (prefers-reduced-motion:reduce){ .peek{display:none} }
+
+/* ---------------------------------------------------------------------------
+   Two pieces of motion, both typographic, because the page is typographic.
+   1. The claim rises line by line from behind its own line box. The lines are
+      measured from where the browser actually broke the text, so it re-splits
+      on resize and on a language change, and behaves the same in RTL and LTR.
+   2. The project name you point at gains weight. Readex Pro is a variable font,
+      so the strokes thicken continuously instead of swapping to a bolder cut.
+   Both are off entirely under prefers-reduced-motion.
+--------------------------------------------------------------------------- */
+.claim .ln{display:block;overflow:hidden;
+  padding-block:.14em;margin-block:-.14em}     /* room so descenders are not clipped */
+.claim .ln > span{display:block;will-change:transform;
+  transform:translateY(112%);opacity:0;
+  transition:transform 1150ms var(--e),opacity 800ms var(--e);
+  transition-delay:calc(var(--i) * 95ms)}
+.claim.is-lit .ln > span{transform:none;opacity:1}
+.claim.no-anim .ln > span{transition:none}
+
+.row-name{font-variation-settings:"wght" 500;
+  transition:font-variation-settings 420ms var(--e)}
+.row:hover .row-name{font-variation-settings:"wght" 640}
+
+@media (prefers-reduced-motion:reduce){
+  .claim .ln > span{transform:none;opacity:1;transition:none}
+  .row-name,.row:hover .row-name{font-variation-settings:"wght" 500;transition:none}
+}
+@media (hover:none){ .row:hover .row-name{font-variation-settings:"wght" 500} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap top-in">
+  <span class="who" data-i18n="hero_name"></span>
+  <span class="switches">
+    <button class="sw" id="sAr" type="button" aria-pressed="true">ع</button>
+    <button class="sw" id="sEn" type="button" aria-pressed="false">EN</button>
+    <button class="sw" id="sTheme" type="button" aria-pressed="false">◐</button>
+  </span>
+</div></header>
+
+<main>
+  <section class="wrap open">
+    <h1 class="claim" data-i18n="mf_claim"></h1>
+    <p class="sub" data-i18n="mf_sub"></p>
+  </section>
+
+  <section class="wrap sheet">
+    <p class="sheet-hint" data-i18n="mf_hint"></p>
+    <div class="cols" aria-hidden="true"><span></span><span data-i18n="mf_c1"></span><span data-i18n="mf_c2"></span><span data-i18n="mf_c3"></span><span data-i18n="mf_c4"></span></div>
+    
+    <article class="row" id="r1">
+      <button class="row-head" type="button" aria-expanded="false" aria-controls="d1">
+        <span class="row-n">01</span>
+        <span class="row-name" data-i18n="p12_t"></span>
+        <span class="row-kind" data-i18n="p12_k"></span>
+        <span class="row-stack"> <span>PHP</span> <span>Admin portal</span></span>
+        <span class="row-state is-live" data-i18n="st_live"></span>
+      </button>
+      <div class="row-detail" id="d1"><div class="fold"><div class="fold-in"><figure class="row-shot"><img src="assets/img/projects/defend.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"></figure>
+        <p class="row-desc" data-i18n="p12_d"></p>
+        <div class="row-meta"><span data-i18n="p12_org"></span><a class="row-go" href="https://defend.sa/black-edition/" target="_blank" rel="noopener">defend.sa</a></div>
+        <div class="row-panel"><p class="row-panel-h" data-i18n="panel_h"></p><ul><li data-i18n="p12_m1"></li><li data-i18n="p12_m2"></li><li data-i18n="p12_m3"></li><li data-i18n="p12_m4"></li></ul></div>
+      </div></div></div>
+    </article>
+    <article class="row" id="r2">
+      <button class="row-head" type="button" aria-expanded="false" aria-controls="d2">
+        <span class="row-n">02</span>
+        <span class="row-name" data-i18n="p10_t"></span>
+        <span class="row-kind" data-i18n="p10_k"></span>
+        <span class="row-stack"> <span>React</span> <span>Firebase</span></span>
+        <span class="row-state is-live" data-i18n="st_live"></span>
+      </button>
+      <div class="row-detail" id="d2"><div class="fold"><div class="fold-in"><figure class="row-shot"><img src="assets/img/projects/alot.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"></figure>
+        <p class="row-desc" data-i18n="p10_d"></p>
+        <div class="row-meta"><span data-i18n="p10_org"></span><a class="row-go" href="https://alot-mea.com/en" target="_blank" rel="noopener">alot-mea.com</a></div>
+        
+      </div></div></div>
+    </article>
+    <article class="row" id="r3">
+      <button class="row-head" type="button" aria-expanded="false" aria-controls="d3">
+        <span class="row-n">03</span>
+        <span class="row-name" data-i18n="p13_t"></span>
+        <span class="row-kind" data-i18n="p13_k"></span>
+        <span class="row-stack"> <span>Flutter</span> <span>Vendor SDK</span></span>
+        <span class="row-state" data-i18n="st_building"></span>
+      </button>
+      <div class="row-detail" id="d3"><div class="fold"><div class="fold-in">
+        <p class="row-desc" data-i18n="p13_d"></p>
+        <div class="row-meta"><span data-i18n="p13_org"></span></div>
+        
+      </div></div></div>
+    </article>
+    <article class="row" id="r4">
+      <button class="row-head" type="button" aria-expanded="false" aria-controls="d4">
+        <span class="row-n">04</span>
+        <span class="row-name" data-i18n="p0_t"></span>
+        <span class="row-kind" data-i18n="p0_k"></span>
+        <span class="row-stack"> <span>Web app</span> <span>Role-based access</span></span>
+        <span class="row-state is-live" data-i18n="st_live"></span>
+      </button>
+      <div class="row-detail" id="d4"><div class="fold"><div class="fold-in"><figure class="row-shot"><img src="assets/img/projects/customstudio.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"></figure>
+        <p class="row-desc" data-i18n="p0_d"></p>
+        <div class="row-meta"><a class="row-go" href="https://custmiz.netlify.app/#/" target="_blank" rel="noopener">custmiz.netlify.app</a></div>
+        <div class="row-panel"><p class="row-panel-h" data-i18n="panel_h"></p><ul><li data-i18n="p0_m1"></li><li data-i18n="p0_m2"></li><li data-i18n="p0_m3"></li><li data-i18n="p0_m4"></li></ul></div>
+      </div></div></div>
+    </article>
+    <article class="row" id="r5">
+      <button class="row-head" type="button" aria-expanded="false" aria-controls="d5">
+        <span class="row-n">05</span>
+        <span class="row-name" data-i18n="p1_t"></span>
+        <span class="row-kind" data-i18n="p1_k"></span>
+        <span class="row-stack"> <span>React</span> <span>E-commerce</span></span>
+        <span class="row-state is-live" data-i18n="st_live"></span>
+      </button>
+      <div class="row-detail" id="d5"><div class="fold"><div class="fold-in"><figure class="row-shot"><img src="assets/img/projects/libro.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"></figure>
+        <p class="row-desc" data-i18n="p1_d"></p>
+        <div class="row-meta"><span data-i18n="p1_org"></span><a class="row-go" href="https://libro-mea.com/" target="_blank" rel="noopener">libro-mea.com</a></div>
+        
+      </div></div></div>
+    </article>
+    <article class="row" id="r6">
+      <button class="row-head" type="button" aria-expanded="false" aria-controls="d6">
+        <span class="row-n">06</span>
+        <span class="row-name" data-i18n="p11_t"></span>
+        <span class="row-kind" data-i18n="p11_k"></span>
+        <span class="row-stack"> <span>Three.js</span> <span>Brand site</span></span>
+        <span class="row-state is-live" data-i18n="st_live"></span>
+      </button>
+      <div class="row-detail" id="d6"><div class="fold"><div class="fold-in"><figure class="row-shot"><img src="assets/img/projects/oudya.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"></figure>
+        <p class="row-desc" data-i18n="p11_d"></p>
+        <div class="row-meta"><span data-i18n="p11_org"></span><a class="row-go" href="https://oudyaa.netlify.app/" target="_blank" rel="noopener">oudyaa.netlify.app</a></div>
+        
+      </div></div></div>
+    </article>
+    <article class="row" id="r7">
+      <button class="row-head" type="button" aria-expanded="false" aria-controls="d7">
+        <span class="row-n">07</span>
+        <span class="row-name" data-i18n="p3_t"></span>
+        <span class="row-kind" data-i18n="p3_k"></span>
+        <span class="row-stack"> <span>Angular</span> <span>TypeScript</span></span>
+        <span class="row-state is-live" data-i18n="st_live"></span>
+      </button>
+      <div class="row-detail" id="d7"><div class="fold"><div class="fold-in"><figure class="row-shot"><img src="assets/img/projects/ashal.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"></figure>
+        <p class="row-desc" data-i18n="p3_d"></p>
+        <div class="row-meta"><span data-i18n="p3_org"></span><a class="row-go" href="https://ashalfront.azurewebsites.net/index" target="_blank" rel="noopener">ashalfront.azurewebsites.net</a></div>
+        
+      </div></div></div>
+    </article>
+    <article class="row" id="r8">
+      <button class="row-head" type="button" aria-expanded="false" aria-controls="d8">
+        <span class="row-n">08</span>
+        <span class="row-name" data-i18n="p2_t"></span>
+        <span class="row-kind" data-i18n="p2_k"></span>
+        <span class="row-stack"> <span>Web platform</span> <span>Arabic CMS</span></span>
+        <span class="row-state is-live" data-i18n="st_live"></span>
+      </button>
+      <div class="row-detail" id="d8"><div class="fold"><div class="fold-in"><figure class="row-shot"><img src="assets/img/projects/olyx.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"></figure>
+        <p class="row-desc" data-i18n="p2_d"></p>
+        <div class="row-meta"><span data-i18n="p2_org"></span><a class="row-go" href="https://olyxsa.com/" target="_blank" rel="noopener">olyxsa.com</a></div>
+        <div class="row-panel"><p class="row-panel-h" data-i18n="panel_h"></p><ul><li data-i18n="p2_m1"></li><li data-i18n="p2_m2"></li><li data-i18n="p2_m3"></li><li data-i18n="p2_m4"></li></ul></div>
+      </div></div></div>
+    </article>
+    <article class="row" id="r9">
+      <button class="row-head" type="button" aria-expanded="false" aria-controls="d9">
+        <span class="row-n">09</span>
+        <span class="row-name" data-i18n="p4_t"></span>
+        <span class="row-kind" data-i18n="p4_k"></span>
+        <span class="row-stack"> <span>Flutter</span> <span>Firebase</span></span>
+        <span class="row-state is-live" data-i18n="st_live"></span>
+      </button>
+      <div class="row-detail" id="d9"><div class="fold"><div class="fold-in"><figure class="row-shot"><img src="assets/img/projects/taqaseem.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"></figure>
+        <p class="row-desc" data-i18n="p4_d"></p>
+        <div class="row-meta"><span data-i18n="p4_org"></span><a class="row-go" href="https://taqaseem.olyxsa.com/" target="_blank" rel="noopener">taqaseem.olyxsa.com</a></div>
+        <div class="row-panel"><p class="row-panel-h" data-i18n="panel_h"></p><ul><li data-i18n="p4_m1"></li><li data-i18n="p4_m2"></li><li data-i18n="p4_m3"></li><li data-i18n="p4_m4"></li></ul></div>
+      </div></div></div>
+    </article>
+    <article class="row" id="r10">
+      <button class="row-head" type="button" aria-expanded="false" aria-controls="d10">
+        <span class="row-n">10</span>
+        <span class="row-name" data-i18n="p5_t"></span>
+        <span class="row-kind" data-i18n="p5_k"></span>
+        <span class="row-stack"> <span>Flutter</span> <span>REST APIs</span></span>
+        <span class="row-state" data-i18n="st_building"></span>
+      </button>
+      <div class="row-detail" id="d10"><div class="fold"><div class="fold-in">
+        <p class="row-desc" data-i18n="p5_d"></p>
+        <div class="row-meta"><span data-i18n="p5_org"></span></div>
+        
+      </div></div></div>
+    </article>
+    <article class="row" id="r11">
+      <button class="row-head" type="button" aria-expanded="false" aria-controls="d11">
+        <span class="row-n">11</span>
+        <span class="row-name" data-i18n="p6_t"></span>
+        <span class="row-kind" data-i18n="p6_k"></span>
+        <span class="row-stack"> <span>C#</span> <span>MySQL</span></span>
+        <span class="row-state" data-i18n="st_building"></span>
+      </button>
+      <div class="row-detail" id="d11"><div class="fold"><div class="fold-in">
+        <p class="row-desc" data-i18n="p6_d"></p>
+        <div class="row-meta"><span data-i18n="p6_org"></span></div>
+        <div class="row-panel"><p class="row-panel-h" data-i18n="panel_h"></p><ul><li data-i18n="p6_m1"></li><li data-i18n="p6_m2"></li><li data-i18n="p6_m3"></li></ul></div>
+      </div></div></div>
+    </article>
+    <article class="row" id="r12">
+      <button class="row-head" type="button" aria-expanded="false" aria-controls="d12">
+        <span class="row-n">12</span>
+        <span class="row-name" data-i18n="p7_t"></span>
+        <span class="row-kind" data-i18n="p7_k"></span>
+        <span class="row-stack"> <span>Web</span> <span>Local SEO</span></span>
+        <span class="row-state is-live" data-i18n="st_live"></span>
+      </button>
+      <div class="row-detail" id="d12"><div class="fold"><div class="fold-in"><figure class="row-shot"><img src="assets/img/projects/johnson.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"></figure>
+        <p class="row-desc" data-i18n="p7_d"></p>
+        <div class="row-meta"><span data-i18n="p7_org"></span><a class="row-go" href="https://johnson-ppf.com/" target="_blank" rel="noopener">johnson-ppf.com</a></div>
+        
+      </div></div></div>
+    </article>
+    <article class="row" id="r13">
+      <button class="row-head" type="button" aria-expanded="false" aria-controls="d13">
+        <span class="row-n">13</span>
+        <span class="row-name" data-i18n="p8_t"></span>
+        <span class="row-kind" data-i18n="p8_k"></span>
+        <span class="row-stack"> <span>Web</span> <span>Arabic-first</span></span>
+        <span class="row-state is-live" data-i18n="st_live"></span>
+      </button>
+      <div class="row-detail" id="d13"><div class="fold"><div class="fold-in"><figure class="row-shot"><img src="assets/img/projects/alkhayala.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000"></figure>
+        <p class="row-desc" data-i18n="p8_d"></p>
+        <div class="row-meta"><span data-i18n="p8_org"></span><a class="row-go" href="https://alkhayala.netlify.app/" target="_blank" rel="noopener">alkhayala.netlify.app</a></div>
+        
+      </div></div></div>
+    </article>
+  </section>
+
+
+  <section class="wrap me">
+    <h2 class="me-h" data-i18n="mf_about"></h2>
+    <div class="me-grid">
+      <figure class="me-shot">
+        <img src="assets/img/portrait-hero.webp" alt="" width="900" height="1100" loading="lazy" decoding="async">
+      </figure>
+      <div class="me-text">
+        <p data-i18n="about_p1"></p>
+        <p data-i18n="about_p2"></p>
+        <p data-i18n="about_p3"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap tail"><div class="tail-grid">
+    <div>
+      <h2 data-i18n="mf_career"></h2>
+      <ul class="jobs">
+        <li><i data-i18n="job1_when"></i><span><b data-i18n="job1_role"></b><em data-i18n="job1_org"></em></span></li>
+        <li><i data-i18n="job2_when"></i><span><b data-i18n="job2_role"></b><em data-i18n="job2_org"></em></span></li>
+        <li><i data-i18n="job3_when"></i><span><b data-i18n="job3_role"></b><em data-i18n="job3_org"></em></span></li>
+        <li><i data-i18n="job4_when"></i><span><b data-i18n="job4_role"></b><em data-i18n="job4_org"></em></span></li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-i18n="mf_reach"></h2>
+      <ul class="reach">
+        <li><a href="mailto:ebrahim.t.alesayi@gmail.com">ebrahim.t.alesayi@gmail.com</a></li>
+        <li><a href="tel:+966531146176">+966 53 114 6176</a></li>
+        <li><a href="https://wa.me/601162237848" target="_blank" rel="noopener" data-i18n="f_whatsapp"></a></li>
+        <li><a href="https://www.linkedin.com/in/ealesayi" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/ealesayi" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="assets/docs/Ebrahim_Alesayi_CV.pdf" download data-i18n="mf_cv"></a></li>
+      </ul>
+      <p class="reach-where"><span data-i18n="f_city_v"></span><span data-i18n="f_degree_v"></span></p>
+    </div>
+  </div></section>
+</main>
+
+<script>
+  var i18n = {
+    st_live:    { en: "In production", ar: "في الإنتاج" },
+    doc_title:  { en: "Ebrahim Alesayi, software engineer",
+                  ar: "إبراهيم العيسائي، مهندس برمجيات" },
+    mf_c1:      { en: "Project", ar: "المشروع" },
+    mf_c2:      { en: "What it is", ar: "ما هو" },
+    mf_c3:      { en: "Built with", ar: "مبني بـ" },
+    mf_c4:      { en: "Status", ar: "الحالة" },
+    mf_claim:   { en: "Software engineer. Web interfaces, mobile apps, and the role-based admin systems behind them.",
+                  ar: "مهندس برمجيات. واجهات ويب، وتطبيقات جوال، وأنظمة الإدارة بالصلاحيات خلفها." },
+    mf_sub:     { en: "A selection. The rest is not shown here.",
+                  ar: "هذه مختارات. الباقي غير معروض هنا." },
+    mf_f1:      { en: "in production", ar: "في الإنتاج" },
+    mf_f2:      { en: "with admin systems", ar: "بأنظمة إدارة" },
+    mf_f3:      { en: "companies", ar: "جهات عمل" },
+    mf_hint:    { en: "Open any row for scope, stack and admin modules.",
+                  ar: "افتح أي صفّ للنطاق والتقنيات ووحدات الإدارة." },
+    mf_career:  { en: "Career", ar: "المسار" },
+    mf_reach:   { en: "Reach me", ar: "للتواصل" },
+    mf_cv:      { en: "Download CV", ar: "تحميل السيرة الذاتية" },
+    mf_about:   { en: "About", ar: "عنّي" },
+
+    skip:          { en: "Skip to content", ar: "تخطَّ إلى المحتوى" },
+    brand_name:    { en: "Ebrahim Alesayi", ar: "إبراهيم العيسائي" },
+    brand_role:    { en: "Software Engineer", ar: "مهندس برمجيات" },
+
+    nav_about:      { en: "About", ar: "نبذة" },
+    nav_experience: { en: "Experience", ar: "الخبرة" },
+    nav_work:       { en: "Work", ar: "الأعمال" },
+    nav_services:   { en: "What I do", ar: "مجالات عملي" },
+    nav_contact:    { en: "Contact", ar: "تواصل" },
+    hero_name:   { en: "Ebrahim Alesayi", ar: "إبراهيم العيسائي" },
+    hero_pitch:  {
+      en: "I build for brands like Alot and Defend: storefronts and mobile apps like Taqaseem, custom Salla themes, and the role-based admin systems behind them.",
+      ar: "أبني لعلامات مثل ألوت وديفند: متاجر وتطبيقات جوال مثل تقاسيم، وثيمات سلة مخصّصة، وأنظمة إدارة بصلاحيات تُشغّلها الشركات خلفها."
+    },
+    cta_hire:    { en: "Get in touch", ar: "تواصل معي" },
+    cta_cv:      { en: "Download CV", ar: "تحميل السيرة الذاتية" },
+    cta_preview: { en: "Preview", ar: "معاينة" },
+
+    fact_now_l:   { en: "Now", ar: "حالياً" },
+    fact_now_v:   { en: "Software Engineer, Jaddaf", ar: "مهندس برمجيات في جداف" },
+    fact_stack_l: { en: "Core stack", ar: "أدواتي الأساسية" },
+    fact_stack_v: { en: "Flutter · Angular · React", ar: "Flutter · Angular · React" },
+    fact_base_l:  { en: "Based in", ar: "المقر" },
+    fact_base_v:  { en: "Saudi Arabia", ar: "المملكة العربية السعودية" },
+
+    m_projects:  { en: "Selected projects", ar: "مشروعاً مختاراً" },
+    m_live:      { en: "Live products", ar: "منتجاً يعمل الآن" },
+    m_companies: { en: "Companies", ar: "شركات" },
+    m_bilingual: { en: "Bilingual builds", ar: "بناء ثنائي اللغة" },
+
+    eb_about:    { en: "Profile", ar: "نبذة" },
+    about_title: { en: "Engineer first, designer by habit.", ar: "مهندس أولاً، ومصمم بالعادة." },
+    about_p1: {
+      en: "I am a software engineer with a dual BSc from the UK and Malaysia, working across the full delivery path: interface, API integration, and release. My work today sits with <b>Jaddaf</b>, where I build client web platforms and mobile apps, after three months at <b>Ashal</b> building a bilingual Angular system, Arabic-first.",
+      ar: "مهندس برمجيات حاصل على بكالوريوس مزدوج من بريطانيا وماليزيا، وأعمل على مسار التسليم كاملاً: الواجهة، وربط الـAPI، والنشر. عملي اليوم مع <b>شركة جداف</b> حيث أبني منصات ويب وتطبيقات جوال للعملاء، بعد ثلاثة أشهر في <b>شركة أسهل</b> ساهمت فيها ببناء نظام Angular ثنائي اللغة بمنهج العربية أولاً."
+    },
+    about_p2: {
+      en: "Most of what I ship serves Arabic and English audiences at once, so right-to-left layout, bilingual content, and typography that holds up in both scripts are not an afterthought: they are the starting constraint.",
+      ar: "معظم ما أطلقه يخدم جمهوراً عربياً وإنجليزياً في آن واحد، لذلك فإن اتجاه الواجهة من اليمين لليسار والمحتوى ثنائي اللغة وخطوطاً تصمد في اللغتين ليست إضافة لاحقة، بل نقطة البداية."
+    },
+    about_p3: {
+      en: "I worked as a web developer at KidoCode and delivered freelance Flutter apps and business websites for tailoring shops, pharmacies, and car-care studios. That mix taught me to scope small, ship fast, and keep the interface honest about what it can do.",
+      ar: "عملت كمطور ويب في KidoCode، وسلّمت كمستقل تطبيقات Flutter ومواقع أعمال لمشاغل خياطة وصيدليات ومراكز عناية بالسيارات. علّمني هذا المزيج أن أحدّد النطاق بدقة، وأسلّم بسرعة، وأبقي الواجهة صادقة فيما تستطيع فعله."
+    },
+
+    f_email:    { en: "Email", ar: "البريد" },
+    f_phone:    { en: "Phone", ar: "الجوال" },
+    f_whatsapp: { en: "WhatsApp", ar: "واتساب" },
+    f_city:     { en: "Location", ar: "الموقع" },
+    f_city_v:   { en: "Saudi Arabia", ar: "المملكة العربية السعودية" },
+    f_degree:   { en: "Degree", ar: "الشهادة" },
+    f_degree_v: { en: "BSc Software Engineering", ar: "بكالوريوس هندسة برمجيات" },
+    f_lang:     { en: "Languages", ar: "اللغات" },
+    f_lang_v:   { en: "Arabic (native) · English (advanced)", ar: "العربية (اللغة الأم) · الإنجليزية (متقدم)" },
+
+    eb_exp:    { en: "Track record", ar: "المسار المهني" },
+    exp_title: { en: "Where I have been building.", ar: "أين كنت أبني." },
+    exp_lede:  {
+      en: "Three in-house roles, alongside independent delivery: each one added a stack I now use in production.",
+      ar: "ثلاث وظائف داخل شركات، إلى جانب العمل المستقل: كل مرحلة أضافت تقنية أستخدمها اليوم في الإنتاج."
+    },
+    chip_current: { en: "Current", ar: "حالياً" },
+
+    job1_when: { en: "2026–Present", ar: "2026–الآن" },
+    job1_role: { en: "Software Engineer", ar: "مهندس برمجيات" },
+    job1_org:  { en: "Jaddaf", ar: "شركة جداف" },
+    job1_b1:   { en: "Build and ship client web platforms and mobile apps end to end, from interface to deployment.", ar: "بناء وتسليم منصات ويب وتطبيقات جوال للعملاء من الواجهة حتى النشر." },
+    job1_b2:   { en: "Delivered <b>libro-mea.com</b>, a bilingual storefront for smart watches and bracelets.", ar: "سلّمت <b>libro-mea.com</b>، متجراً ثنائي اللغة للساعات والأساور الذكية." },
+    job1_b5:   { en: "Built <b>alot-mea.com</b>, a React and Firebase store for phone covers and bags, and <b>Oudyaa</b>, a brand site for smart incense burners with a 3D product hero.", ar: "بنيت <b>alot-mea.com</b>، متجراً بـReact وFirebase للكفرات والحقائب، وموقع <b>عُودية</b> لمباخر إلكترونية ذكية مع عرض ثلاثي الأبعاد للمنتج." },
+    job1_b3:   { en: "Integrate REST APIs, payments, and dashboards, and keep every build responsive in Arabic and English.", ar: "ربط واجهات REST والمدفوعات ولوحات التحكم، مع إبقاء كل بناء متجاوباً بالعربية والإنجليزية." },
+
+    job1_b6:   { en: "Building <b>Libro Band</b>, a Flutter app for a screenless smart band: a direct link through the vendor SDK, Apple Health sync, and a 57-screen set in Arabic and English.",
+                 ar: "أطوّر <b>Libro Band</b>، تطبيق Flutter لسوار ذكي بلا شاشة: ربط مباشر عبر SDK المصنّع، ومزامنة مع Apple Health، وحزمة ٥٧ شاشة بالعربية والإنجليزية." },
+    job1_b4:   { en: "Currently building <b>CustomStudio</b>, an internal product and packaging control system, from the ground up.", ar: "أطوّر حالياً <b>CustomStudio</b>، نظام تحكّم داخلي للمنتجات والتغليف، من الصفر." },
+
+    job2_when: { en: "2026 · 3 months", ar: "2026 · 3 أشهر" },
+    job2_role: { en: "Front-End Developer", ar: "مطور واجهات أمامية" },
+    job2_org:  { en: "Ashal IT Solutions", ar: "شركة أسهل لحلول الحاسب الآلي" },
+    job2_b1:   { en: "Helped build Ashal's integrated IT-solutions platform, contributing production pages and components.", ar: "ساعدت في بناء منصة أسهل لحلول تقنية المعلومات المتكاملة، وساهمت بصفحات ومكوّنات في النظام الفعلي." },
+    job2_b2:   { en: "Picked up <b>Angular</b> on the job and was shipping to the live front end within the first weeks.", ar: "اكتسبت مهارة <b>Angular</b> أثناء العمل، وبدأت النشر على الواجهة الحية خلال الأسابيع الأولى." },
+    job2_b3:   { en: "Worked Arabic-first: full RTL layouts, Arabic typography, and a consistent component system.", ar: "عملت بمنهج «العربية أولاً»: تخطيط كامل من اليمين لليسار، وخطوط عربية، ونظام مكوّنات متناسق." },
+
+    job3_when: { en: "2023–2026", ar: "2023–2026" },
+    job3_role: { en: "Freelance Flutter & Web Developer", ar: "مطور Flutter وويب مستقل" },
+    job3_org:  { en: "Independent", ar: "عمل مستقل" },
+    job3_b1:   { en: "Shipped cross-platform Flutter apps for tailoring shops, restaurants, and pharmacies.", ar: "أطلقت تطبيقات Flutter متعددة المنصات لمشاغل خياطة ومطاعم وصيدليات." },
+    job3_b2:   { en: "Built and launched business websites, including Olyx, Alkhayala, and Johnson PPF.", ar: "بنيت وأطلقت مواقع أعمال، منها اوليكس والخيالة وجونسون PPF." },
+    job3_b3:   { en: "Handled the whole cycle: requirements, UI, API and database integration, and handover.", ar: "أدرت الدورة كاملة: المتطلبات، والواجهة، وربط الـAPI وقواعد البيانات، والتسليم." },
+
+    job4_when: { en: "2022–2023 · 1 year", ar: "2022–2023 · سنة واحدة" },
+    job4_role: { en: "Web Developer", ar: "مطور ويب" },
+    job4_org:  { en: "KidoCode · Kuala Lumpur, Malaysia", ar: "KidoCode · كوالالمبور، ماليزيا" },
+    job4_b1:   { en: "Spent a year building and maintaining the company's web pages and internal tools.", ar: "قضيت سنة في بناء وصيانة صفحات الشركة وأدواتها الداخلية." },
+    job4_b2:   { en: "Turned designs into responsive interfaces that held up across browsers and screen sizes.", ar: "حوّلت التصاميم إلى واجهات متجاوبة تصمد على مختلف المتصفحات وأحجام الشاشات." },
+    job4_b3:   { en: "My first role inside a professional team, working in English in Kuala Lumpur.", ar: "أول وظيفة لي داخل فريق محترف، بالعمل باللغة الإنجليزية في كوالالمبور." },
+
+    eb_edu: { en: "Education", ar: "التعليم" },
+    edu1_t: { en: "BSc (Hons) Software Engineering, dual degree", ar: "بكالوريوس هندسة البرمجيات، شهادة مزدوجة" },
+    edu1_p: { en: "University of Central Lancashire (UK) & SEGi University (Malaysia) · 2024", ar: "جامعة سنترال لانكشاير (بريطانيا) وجامعة سيجي (ماليزيا) · 2024" },
+    edu2_t: { en: "Continuous learning", ar: "تعلّم مستمر" },
+    edu2_p: { en: "Angular picked up on the job at Ashal; currently deepening TypeScript architecture and Flutter state management.", ar: "اكتسبت Angular أثناء العمل في أسهل، وأعمّق حالياً معرفتي ببنية TypeScript وإدارة الحالة في Flutter." },
+
+    eb_skills:   { en: "Toolkit", ar: "الأدوات" },
+    skills_title:{ en: "What I reach for.", ar: "ما أعمل به." },
+    skills_lede: { en: "Grouped by the job it does, not by a percentage bar. Highlighted items are what I use most weeks.", ar: "مُجمّعة حسب الغرض منها، لا بنسب مئوية. العناصر المميّزة هي ما أستخدمه في معظم الأسابيع." },
+    sk1_t: { en: "Mobile", ar: "الجوال" },
+    sk2_t: { en: "Web", ar: "الويب" },
+    sk3_t: { en: "Backend & data", ar: "الخلفية والبيانات" },
+    sk4_t: { en: "Craft", ar: "الحرفة" },
+
+    eb_work:    { en: "Selected work", ar: "أعمال مختارة" },
+    work_title: { en: "Selected products and projects.", ar: "منتجات ومشاريع مختارة." },
+    work_lede:  { en: "Client platforms built with a team, and apps I delivered on my own. Every entry links to the running product or a walkthrough.", ar: "منصات عملاء بنيتها ضمن فريق، وتطبيقات سلّمتها وحدي. كل عنصر يقود إلى المنتج الحي أو إلى جولة تعريفية." },
+    fl_all:     { en: "All", ar: "الكل" },
+    fl_web:     { en: "Web", ar: "ويب" },
+    fl_mobile:  { en: "Mobile", ar: "جوال" },
+    fl_systems: { en: "Systems", ar: "أنظمة" },
+    warranty_link: { en: "Warranty registration", ar: "تسجيل الضمان" },
+    visit:       { en: "Visit the site", ar: "زيارة الموقع" },
+    walkthrough: { en: "See the walkthrough", ar: "شاهد الجولة" },
+    tag_app:     { en: "Flutter app", ar: "تطبيق Flutter" },
+    tag_desktop: { en: "Desktop system", ar: "نظام سطح مكتب" },
+
+    chip_progress: { en: "In progress", ar: "قيد التطوير" },
+    p0_org: { en: "At Jaddaf", ar: "في جداف" },
+    p0_t:   { en: "CustomStudio", ar: "CustomStudio" },
+    p0_m1: { en: "Products", ar: "المنتجات" },
+    p0_m2: { en: "Packaging", ar: "التغليف" },
+    p0_m3: { en: "Operations", ar: "العمليات" },
+    p0_m4: { en: "Roles", ar: "الصلاحيات" },
+    p12_m1: { en: "Registrations", ar: "التسجيلات" },
+    p12_m2: { en: "Claims", ar: "المطالبات" },
+    p12_m3: { en: "Staff review", ar: "مراجعة الموظفين" },
+    p12_m4: { en: "Approved numbers", ar: "الأرقام المعتمدة" },
+    p2_m1: { en: "Client sites", ar: "مواقع العملاء" },
+    p2_m2: { en: "Domains", ar: "النطاقات" },
+    p2_m3: { en: "Content", ar: "المحتوى" },
+    p2_m4: { en: "Arabic admin", ar: "لوحة عربية" },
+    p4_m1: { en: "Measurements", ar: "المقاسات" },
+    p4_m2: { en: "Fabric inventory", ar: "مخزون الأقمشة" },
+    p4_m3: { en: "Order stages", ar: "مراحل الطلب" },
+    p4_m4: { en: "WhatsApp updates", ar: "تحديثات واتساب" },
+    p6_m1: { en: "Batches & expiry", ar: "التشغيلات والصلاحية" },
+    p6_m2: { en: "Dispensing", ar: "الصرف" },
+    p6_m3: { en: "Reporting", ar: "التقارير" },
+    panel_h: { en: "Admin modules", ar: "وحدات الإدارة" },
+    p0_k: { en: "Packaging control system", ar: "نظام التحكّم بالتغليف" },
+    p0_d:   { en: "An internal system for running product and packaging operations end to end. Bilingual Arabic and English, with an account per role created by an administrator.", ar: "نظام داخلي لإدارة عمليات المنتجات والتغليف من البداية للنهاية. ثنائي اللغة عربي وإنجليزي، مع حساب لكل دور يُنشئه المسؤول." },
+
+    p1_org: { en: "At Jaddaf · 2026", ar: "في جداف · 2026" },
+    p1_t:   { en: "Libro", ar: "ليبرو" },
+    p1_k: { en: "Smart watches storefront", ar: "متجر الساعات الذكية" },
+    p1_d:   { en: "A bilingual e-commerce storefront for smart watches and bracelets: product catalogue, cart and checkout, and an Arabic/English interface that mirrors cleanly in both directions.", ar: "متجر إلكتروني ثنائي اللغة للساعات والأساور الذكية: كتالوج المنتجات، والسلة وإتمام الطلب، وواجهة عربية/إنجليزية تنعكس بنظافة في الاتجاهين." },
+
+    p10_org: { en: "At Jaddaf · 2026", ar: "في جداف · 2026" },
+    p10_t:   { en: "Alot", ar: "ألوت" },
+    p10_k: { en: "Covers &amp; bags store", ar: "متجر الكفرات والحقائب" },
+    p10_d:   { en: "A storefront for a Middle East brand of phone covers and bags: a video hero, product collections and an Arabic/English interface, backed by Firebase.", ar: "متجر لعلامة شرق أوسطية للكفرات والحقائب: واجهة رئيسية بالفيديو، ومجموعات منتجات، وواجهة عربية/إنجليزية مبنية على Firebase." },
+
+    p12_org: { en: "At Jaddaf · 2026", ar: "في جداف · 2026" },
+    p13_org: { en: "At Jaddaf · In progress", ar: "في جداف · قيد التطوير" },
+  p13_t:   { en: "Libro Band", ar: "ليبرو باند" },
+    p13_k: { en: "Smart band app", ar: "تطبيق السوار الذكي" },
+  p13_d:   { en: "A Flutter app for a screenless smart band that talks to its wearer in vibration alone: a direct link to the band through the vendor SDK instead of leaning on the vendor's own app, with data kept on the phone and mirrored into Apple Health. I prepared the full screen set (57 screens and 20 modals, Arabic and English) and wrote the hardware requirements brief for the factory.",
+             ar: "تطبيق Flutter لسوار ذكي بلا شاشة يتواصل مع صاحبه بالاهتزاز وحده: ربط مباشر بالسوار عبر SDK المصنّع بدل الاعتماد على تطبيقه، وحفظ البيانات على الجهاز ومزامنتها مع Apple Health. أعددتُ حزمة الشاشات كاملة (٥٧ شاشة و٢٠ نافذة بالعربية والإنجليزية) وكتبتُ ملف متطلبات السوار للمصنع." },
+  st_building: { en: "In development", ar: "قيد التطوير" },
+  p12_t:   { en: "Defend", ar: "ديفند" },
+    p12_k: { en: "Warranty platform", ar: "منصة الضمان" },
+    p12_d:   { en: "A warranty platform for a phone-protection brand, mostly back-end: customers register and claim, and a PHP staff portal reviews each one against the factory's approved number list.", ar: "منصة ضمان لعلامة حماية الأجهزة، معظمها باك-إند: يسجّل العملاء ويطالبون، ولوحة موظفين بـPHP تراجع كل طلب مقابل قائمة أرقام المصنع المعتمدة." },
+
+    p11_org: { en: "At Jaddaf · 2026", ar: "في جداف · 2026" },
+    p11_t:   { en: "Oudyaa", ar: "عُودية" },
+    p11_k: { en: "Smart incense burners", ar: "مباخر إلكترونية ذكية" },
+    p11_d:   { en: "A brand site for electronic incense burners that warm oud at the press of a button: an interactive 3D product hero, sizes and colours, and ordering across Saudi Arabia.", ar: "موقع علامة لمباخر إلكترونية تفوّح العود بلمسة زر: عرض تفاعلي ثلاثي الأبعاد للمنتج، والأحجام والألوان، والطلب لكل مدن المملكة." },
+
+    p2_org: { en: "Independent · 2025", ar: "عمل مستقل · 2025" },
+    p2_t:   { en: "Olyx", ar: "اوليكس" },
+    p2_k: { en: "Digital agency platform", ar: "منصة وكالة رقمية" },
+    p2_d:   { en: "A Saudi agency site and website platform: clients get a bilingual site on their own domain with an Arabic admin panel they can run themselves, alongside branding and content services.", ar: "موقع ومنصة لوكالة رقمية سعودية: يحصل العميل على موقع بلغتين على نطاقه الخاص مع لوحة تحكم عربية يديرها بنفسه، إلى جانب خدمات الهوية والمحتوى." },
+
+    p3_org: { en: "At Ashal · 2026", ar: "في أسهل · 2026" },
+    p3_t:   { en: "Ashal", ar: "أسهل" },
+    p3_k: { en: "IT solutions system", ar: "نظام حلول تقنية المعلومات" },
+    p3_d:   { en: "Front end for an integrated IT-solutions company, built in Angular. I contributed pages and components to the live system and learned the framework on the job while shipping.", ar: "الواجهة الأمامية لشركة حلول حاسب متكاملة، مبنية بـAngular. ساهمت بصفحات ومكوّنات في النظام الحي، وتعلّمت الإطار أثناء العمل والتسليم." },
+
+    p4_org: { en: "Independent · 2025", ar: "عمل مستقل · 2025" },
+    p4_t:   { en: "Taqaseem", ar: "تقاسيم" },
+    p4_k: { en: "Tailoring management", ar: "إدارة مشاغل الخياطة" },
+    p4_d:   { en: "An operations app for tailoring workshops: customer measurements, fabric inventory, order stages, and automatic WhatsApp updates when a garment is ready.", ar: "تطبيق تشغيلي لمشاغل الخياطة: قياسات العملاء، ومخزون الأقمشة، ومراحل الطلب، وإشعارات واتساب تلقائية عند جاهزية الثوب." },
+
+    p5_org: { en: "Independent · 2025", ar: "عمل مستقل · 2025" },
+    p5_t:   { en: "Restaurant Ordering", ar: "طلبات المطاعم" },
+    p5_k: { en: "Mobile app", ar: "تطبيق جوال" },
+    p5_d:   { en: "A customer-facing food ordering app with menu browsing, live order tracking, and multiple payment options, built to stay usable on a slow connection.", ar: "تطبيق طلب طعام للعملاء يضم تصفح القائمة وتتبع الطلب المباشر وخيارات دفع متعددة، مبني ليظل صالحاً للاستخدام على اتصال بطيء." },
+
+    p6_org: { en: "Independent · 2024", ar: "عمل مستقل · 2024" },
+    p6_t:   { en: "Pharmacy Management", ar: "إدارة الصيدليات" },
+    p6_k: { en: "Web system", ar: "نظام ويب" },
+    p6_d:   { en: "Stock and prescription tracking for a pharmacy: batch and expiry control, dispensing records, and reporting, backed by a relational database.", ar: "تتبع المخزون والوصفات الطبية للصيدلية: ضبط التشغيلات وتواريخ الانتهاء، وسجلات الصرف، والتقارير، بقاعدة بيانات علائقية." },
+
+    p7_org: { en: "Independent · 2025", ar: "عمل مستقل · 2025" },
+    p7_t:   { en: "Johnson PPF", ar: "جونسون PPF" },
+    p7_k: { en: "Car protection", ar: "حماية السيارات" },
+    p7_d:   { en: "A service site for a Saudi car-care studio covering paint protection film, heat insulation, and ceramic coating, with booking enquiries routed straight to WhatsApp.", ar: "موقع خدمي لمركز عناية بالسيارات في السعودية يغطي أفلام حماية الطلاء والعزل الحراري والطلاء السيراميكي، مع توجيه طلبات الحجز مباشرة إلى واتساب." },
+
+    p8_org: { en: "Independent · 2025", ar: "عمل مستقل · 2025" },
+    p8_t:   { en: "Alkhayala", ar: "الخيالة" },
+    p8_k: { en: "Tailoring house", ar: "دار الخياطة" },
+    p8_d:   { en: "A storefront for a traditional thoub tailor: fabric ranges, the measurement process explained step by step, and a direct line to book a fitting.", ar: "واجهة لمشغل خياطة أثواب تقليدية: تشكيلات الأقمشة، وشرح خطوة بخطوة لطريقة أخذ القياس، وخط مباشر لحجز موعد." },
+
+    eb_services:    { en: "What I do", ar: "مجالات عملي" },
+    services_title: { en: "Four things I do well.", ar: "أربعة أشياء أتقنها." },
+    s1_t: { en: "Mobile apps", ar: "تطبيقات الجوال" },
+    s1_d: { en: "One Flutter codebase for Android and iOS, from the first screen to the store listing.", ar: "قاعدة كود واحدة بـFlutter لأندرويد وiOS، من أول شاشة حتى النشر في المتجر." },
+    s2_t: { en: "Web platforms", ar: "منصات الويب" },
+    s2_d: { en: "Angular and React front ends, admin dashboards, and marketing sites that work in Arabic and English.", ar: "واجهات Angular وReact، ولوحات تحكم، ومواقع تسويقية تعمل بالعربية والإنجليزية." },
+    s3_t: { en: "APIs & integration", ar: "الـAPI والتكامل" },
+    s3_d: { en: "REST endpoints, authentication, payments, and database work that connects the interface to real data.", ar: "نقاط REST، والمصادقة، والمدفوعات، وأعمال قواعد البيانات التي تربط الواجهة ببيانات حقيقية." },
+    s4_t: { en: "Speed & SEO", ar: "السرعة وتحسين الظهور" },
+    s4_d: { en: "Auditing an existing site, cutting load time, and fixing the markup search engines read.", ar: "فحص موقع قائم، وتقليص زمن التحميل، وإصلاح الوسوم التي تقرأها محركات البحث." },
+
+    eb_contact:    { en: "Get in touch", ar: "تواصل معي" },
+    contact_title: { en: "Let's talk.", ar: "لنتحدث." },
+    contact_lede:  { en: "Questions, ideas, or just to say hello. I usually reply within a day.", ar: "سؤال أو فكرة أو مجرد تحية. عادةً أرد خلال يوم." },
+    form_name:    { en: "Your name", ar: "الاسم" },
+    form_message: { en: "Your message", ar: "اكتب رسالتك" },
+    form_send:    { en: "Send on WhatsApp", ar: "أرسل عبر واتساب" },
+    form_note:    { en: "This opens WhatsApp with your message already written.", ar: "يفتح واتساب ورسالتك جاهزة للإرسال." },
+    footer_left:  { en: "© {y} Ebrahim Alesayi", ar: "© {y} إبراهيم العيسائي" }
+  };
+
+var lang = localStorage.getItem('lang') || 'ar';
+(function () {
+  var saved = localStorage.getItem('theme');
+  var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+  document.documentElement.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+})();
+function paint() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir  = lang === 'ar' ? 'rtl' : 'ltr';
+  if (i18n.doc_title && i18n.doc_title[lang]) document.title = i18n.doc_title[lang];
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    var e = i18n[el.getAttribute('data-i18n')];
+    if (!e || !e[lang]) return;
+    var v = e[lang];
+    if (v.indexOf(' \u00b7 ') > -1) {
+      el.classList.add('split');
+      el.innerHTML = v.split(' \u00b7 ').map(function (part) {
+        return '<span>' + part + '</span>';
+      }).join('');
+    } else {
+      el.classList.remove('split');
+      el.innerHTML = v;
+    }
+  });
+  document.getElementById('sAr').setAttribute('aria-pressed', String(lang === 'ar'));
+  document.getElementById('sEn').setAttribute('aria-pressed', String(lang === 'en'));
+  var cl = document.querySelector('.claim');
+  if (cl) delete cl.dataset.plain;
+  if (typeof liftClaim === 'function') liftClaim();
+}
+
+/* Split the claim into the lines the browser actually drew, then let them rise.
+   Runs after every paint, because paint() rewrites the element's contents. */
+var reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)');
+function liftClaim(animate) {
+  var el = document.querySelector('.claim');
+  if (!el) return;
+  var text = (el.dataset.plain || el.textContent).trim();
+  if (!text) return;
+  el.dataset.plain = text;
+  if (reduceMotion.matches) { el.textContent = text; el.classList.add('is-lit'); return; }
+  try {
+    el.classList.remove('is-lit');
+    el.innerHTML = text.split(/\s+/)
+      .map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
+    var lines = [], cur = null, last = null;
+    [].forEach.call(el.querySelectorAll('.w'), function (w) {
+      var top = Math.round(w.getBoundingClientRect().top);
+      if (last === null || Math.abs(top - last) > 2) { cur = []; lines.push(cur); last = top; }
+      cur.push(w.textContent);
+    });
+    el.innerHTML = lines.map(function (ws, i) {
+      return '<span class="ln" style="--i:' + i + '"><span>' + ws.join(' ') + '</span></span>';
+    }).join('');
+    if (animate === false) {
+      el.classList.add('no-anim'); el.classList.add('is-lit');
+      requestAnimationFrame(function () { el.classList.remove('no-anim'); });
+    } else {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { el.classList.add('is-lit'); });
+      });
+    }
+  } catch (err) {                       /* never leave the headline unreadable */
+    el.textContent = text; el.classList.add('is-lit');
+  }
+}
+
+/* Preview in the empty column. Its position is read from the live gap between
+   the stack and the status, so it follows the grid in both RTL and LTR and
+   needs no measurements copied by hand. */
+(function () {
+  var sheet = document.querySelector('.sheet');
+  if (!sheet) return;
+  if (reduceMotion.matches || window.matchMedia('(hover:none)').matches) return;
+  var peek = document.createElement('div');
+  peek.className = 'peek';
+  peek.setAttribute('aria-hidden', 'true');
+  var img = document.createElement('img');
+  img.alt = ''; img.decoding = 'async';
+  peek.appendChild(img);
+  sheet.appendChild(peek);
+
+  function hide() { peek.classList.remove('is-on'); }
+
+  function show(row) {
+    if (!row || row.classList.contains('is-open')) return hide();
+    var shot = row.querySelector('.row-shot img');
+    if (!shot) return hide();                       /* three rows have no screenshot */
+    var head  = row.querySelector('.row-head');
+    var stack = head.querySelector('.row-stack').getBoundingClientRect();
+    var state = head.querySelector('.row-state').getBoundingClientRect();
+    var gapL  = Math.min(stack.right, state.right); /* works unchanged in RTL and LTR */
+    var gapR  = Math.max(stack.left,  state.left);
+    var w = gapR - gapL - 16;
+    if (w < 90) return hide();                      /* too tight to be worth it */
+    var sr = sheet.getBoundingClientRect();
+    var hr = head.getBoundingClientRect();
+    var h  = w * 0.625;                             /* the screenshots are 1600x1000 */
+    peek.style.left  = (gapL - sr.left + 8) + 'px';
+    peek.style.width = w + 'px';
+    peek.style.top   = (hr.top - sr.top + hr.height / 2 - h / 2) + 'px';
+    var src = shot.getAttribute('src');
+    if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    peek.classList.add('is-on');
+  }
+
+  sheet.addEventListener('mouseover', function (e) {
+    if (!e.target.closest) return;
+    show(e.target.closest('.row'));
+  });
+  sheet.addEventListener('mouseleave', hide);
+  sheet.addEventListener('focusin', function (e) {
+    if (e.target.closest) show(e.target.closest('.row'));
+  });
+  sheet.addEventListener('focusout', function (e) {
+    if (!sheet.contains(e.relatedTarget)) hide();
+  });
+  sheet.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.row-head')) setTimeout(hide, 0);
+  });
+  window.addEventListener('resize', hide);
+})();
+
+var reflow;
+window.addEventListener('resize', function () {
+  clearTimeout(reflow);
+  reflow = setTimeout(function () { liftClaim(false); }, 180);
+});
+document.getElementById('sAr').onclick = function () { lang = 'ar'; localStorage.setItem('lang', lang); paint(); };
+document.getElementById('sEn').onclick = function () { lang = 'en'; localStorage.setItem('lang', lang); paint(); };
+document.getElementById('sTheme').onclick = function () {
+  var light = document.documentElement.getAttribute('data-theme') === 'light';
+  var next = light ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  this.setAttribute('aria-pressed', String(!light));
+};
+
+/* The one moment of motion on this page, and it answers a click. */
+document.querySelectorAll('.row-head').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var row  = btn.closest('.row');
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    row.classList.toggle('is-open', !open);
+  });
+});
+paint();
+</script>
+</body>
+</html>
